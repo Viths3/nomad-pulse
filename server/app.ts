@@ -1,4 +1,5 @@
 import express from "express";
+import { logFailure } from "./log.js";
 import { resolve } from "node:path";
 import { db } from "./db.js";
 import {
@@ -112,7 +113,8 @@ export function createApp() {
           alerts: i.alerts,
         })),
       });
-    } catch {
+    } catch (error) {
+      logFailure("snapshot_failed", error);
       res
         .status(503)
         .json({

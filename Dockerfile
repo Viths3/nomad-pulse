@@ -17,4 +17,4 @@ COPY --from=build --chown=node:node /app/prisma ./prisma
 COPY --from=build --chown=node:node /app/package.json ./package.json
 USER node
 EXPOSE 8910
-CMD ["node", "dist/server/index.js"]
+CMD ["sh", "-c", "node node_modules/prisma/build/index.js migrate deploy && exec node dist/server/index.js"]
