@@ -33,10 +33,21 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    command: ["sh", "-c", "node node_modules/prisma/build/index.js migrate deploy && node dist/server/index.js"]
+    command:
+      [
+        "sh",
+        "-c",
+        "node node_modules/prisma/build/index.js migrate deploy && node dist/server/index.js",
+      ]
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8910/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8910/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
       interval: 30s
       timeout: 5s
       retries: 3
