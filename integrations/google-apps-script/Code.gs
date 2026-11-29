@@ -38,3 +38,11 @@ function doPost(event) {
   }
 }
 function json_(value) { return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON); }
+
+// Run once as the owner before deployment. Creates a private key without logging it.
+function initializeRelay() {
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty("PULSE_TO", "vithsnomad@gmail.com");
+  if (!props.getProperty("PULSE_SECRET")) props.setProperty("PULSE_SECRET", Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, ""));
+  return "Relay initialized. Private key stored in Script Properties; not logged.";
+}
