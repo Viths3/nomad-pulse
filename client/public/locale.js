@@ -99,7 +99,10 @@ window.NomadLocaleConfig = {
     "; recuperación: {date}": "; recovered: {date}",
     "{name} no responde correctamente": "{name} is not responding correctly",
     "El monitor real necesita PostgreSQL. Puedes explorar la simulación mientras se configura.": "The live monitor needs PostgreSQL. You can explore the simulation while it is being configured.",
-    "No se pudo consultar el historial. Reintenta en unos momentos.": "History could not be loaded. Please try again shortly."
+    "No se pudo consultar el historial. Reintenta en unos momentos.": "History could not be loaded. Please try again shortly.",
+    "requiere revisión del correo": "email connection needs review",
+    "Correo configurado. El historial muestra si cada aviso fue aceptado para envío o sigue pendiente.": "Email configured. The history shows whether each alert was accepted for delivery or is still pending.",
+    "Correo pendiente de configuración. Los incidentes se registran; todavía no se envían avisos.": "Email setup pending. Incidents are recorded, but alerts are not sent yet."
   },
   "mount": ".topbar-inner"
 };

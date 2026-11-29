@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { relayConfigured } from "./mail-relay.js";
 export const sites = [
   {
     id: "viths",
@@ -18,7 +19,7 @@ export const intervalSeconds = Math.max(
 );
 export const monitoringEnabled = process.env.MONITOR_ENABLED !== "false";
 export const mailConfigured = () =>
-  ["SMTP_HOST", "SMTP_FROM", "ALERT_TO"].every((key) =>
+  relayConfigured() || (["SMTP_HOST", "SMTP_FROM", "ALERT_TO"].every((key) =>
     Boolean(process.env[key]),
-  );
+  ) && (!process.env.SMTP_USER || Boolean(process.env.SMTP_PASSWORD)));
 export const dbConfigured = () => Boolean(process.env.DATABASE_URL);

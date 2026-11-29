@@ -135,7 +135,7 @@ function IncidentList({
                   ? i.alerts
                       .map(
                         (a) =>
-                          `${a.kind === "down" ? "Aviso de caída" : "Aviso de recuperación"}: ${a.state === "sent" ? "enviado" : a.attempts >= 5 ? "requiere revisión SMTP" : "pendiente"}`,
+                          `${a.kind === "down" ? "Aviso de caída" : "Aviso de recuperación"}: ${a.state === "sent" ? "enviado" : a.attempts >= 5 ? "requiere revisión del correo" : "pendiente"}`,
                       )
                       .join("; ")
                   : "Sin avisos registrados"}
@@ -556,8 +556,8 @@ export function App() {
                   {mode === "demo"
                     ? "Una acción genera una muestra ficticia y actualiza el historial. Puedes reiniciar cuando quieras."
                     : data.mailConfigured
-                      ? "SMTP configurado. El historial muestra si cada aviso fue aceptado por SMTP o sigue pendiente."
-                      : "SMTP pendiente de configuración. Los incidentes se registran; todavía no se envían avisos."}
+                      ? "Correo configurado. El historial muestra si cada aviso fue aceptado para envío o sigue pendiente."
+                      : "Correo pendiente de configuración. Los incidentes se registran; todavía no se envían avisos."}
                 </p>
               </div>
             </aside>

@@ -39,7 +39,9 @@ Para editar el frontend con recarga automática, ejecutar también `npm run dev:
 
 ## Correo
 
-Configurar en `.env` o en las variables privadas de Railway: `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `ALERT_TO` y, si el servidor lo requiere, `SMTP_USER` y `SMTP_PASSWORD`. Para Gmail se utiliza una contraseña de aplicación. No se solicitan ni almacenan claves en el formulario público. Reiniciar la app después de cambiar variables.
+En Railway Free/Trial/Hobby, SMTP está bloqueado: usar el [relay de Google por HTTPS](integrations/google-apps-script/README.md), con `MAIL_RELAY_URL` y `MAIL_RELAY_SECRET` como variables privadas. Requiere autorización del propietario y una prueba de recepción. El relay tiene prioridad cuando su configuración es válida.
+
+Para Docker local o un alojamiento que permita SMTP: configurar `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `ALERT_TO` y, si requiere autenticación, `SMTP_USER` y `SMTP_PASSWORD`. No se solicitan ni almacenan claves en el formulario público. Reiniciar la app después de cambiar variables.
 
 Sin SMTP los incidentes funcionan y los avisos permanecen pendientes. Al configurarlo, los avisos pendientes pueden entregarse. El panel distingue configuración de correo y entrega registrada; el estado `sent` significa aceptado por el servidor SMTP, no confirmación de lectura. Una interrupción entre la aceptación SMTP y la confirmación en base de datos puede provocar un reintento; el Message-ID se conserva.
 

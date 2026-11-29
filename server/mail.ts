@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 import { db } from "./db.js";
 import { mailConfigured } from "./config.js";
+import { relayConfigured, sendRelay } from "./mail-relay.js";
 export async function deliverAlerts() {
   if (!mailConfigured()) return;
   const transport = nodemailer.createTransport({
@@ -22,13 +23,15 @@ export async function deliverAlerts() {
   for (const alert of alerts) {
     try {
       const recovery = alert.kind === "recovered";
-      await transport.sendMail({
+      const message = {
         from: process.env.SMTP_FROM,
         to: process.env.ALERT_TO,
         messageId: `<${alert.id}@nomad-pulse.local>`,
         subject: `Nomad Pulse: ${alert.incident.service.name} ${recovery ? "recuperado" : "no disponible"}`,
         text: `${alert.incident.service.name}\n${alert.incident.service.url}\n${recovery ? "Dos comprobaciones satisfactorias confirman la recuperación." : "Dos comprobaciones fallidas confirman el incidente."}\nInicio: ${alert.incident.openedAt.toISOString()}\n${alert.incident.resolvedAt ? `Recuperación: ${alert.incident.resolvedAt.toISOString()}` : ""}\nUna comprobación HTTP no verifica todas las funciones de la aplicación.`,
-      });
+      };
+      if (relayConfigured()) await sendRelay({id: alert.id, subject: message.subject, text: message.text});
+      else await transport.sendMail(message);
       await db.alert.update({
         where: { id: alert.id },
         data: {
@@ -44,7 +47,7 @@ export async function deliverAlerts() {
         data: {
           attempts: { increment: 1 },
           lastError:
-            "No se pudo entregar el correo. Revisa la configuración SMTP.",
+            "No se pudo entregar el correo. Revisa la conexión de correo.",
         },
       });
     }
