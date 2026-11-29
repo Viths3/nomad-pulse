@@ -760,3 +760,15 @@ html {
     display: inline;
   }
 }
+
+/* Shared ES/EN control */
+:root{--locale-bg:var(--color-paper-2);--locale-ink:var(--color-ink);--locale-rule:var(--color-muted);--locale-active:var(--color-accent);--locale-active-ink:var(--color-accent-ink);--locale-hover:var(--color-paper-3);--locale-focus:var(--color-focus)}
+.nomad-lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--locale-rule);border-radius:6px;background:var(--locale-bg);color:var(--locale-ink);flex-shrink:0;line-height:1.2}
+.nomad-lang button{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px;min-width:38px;padding:8px;border:0;border-radius:3px;background:transparent;color:inherit;font-family:inherit;font-size:13px;font-weight:700;line-height:1;letter-spacing:0;cursor:pointer;text-transform:none;white-space:nowrap}
+.nomad-lang button[aria-pressed=true]{background:var(--locale-active);color:var(--locale-active-ink)}
+.nomad-lang button:hover{background:var(--locale-hover);color:var(--locale-ink)}
+.nomad-lang button[aria-pressed=true]:hover{background:var(--locale-active);color:var(--locale-active-ink)}
+.nomad-lang button:focus-visible{outline:2px solid var(--locale-focus);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.nomad-lang button{transition:none}}
+
+.topbar-inner .nomad-lang{margin-left:auto}@media(max-width:500px){.topbar-inner{flex-wrap:wrap;gap:8px;padding-block:12px}.topbar-inner .portfolio-link{order:3;min-height:28px;width:100%;justify-content:flex-end}.topbar-inner .brand{font-size:20px}}

@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 import type { Snapshot, Service, Incident } from "./types";
 import { createDemo, simulate } from "./demo";
+import { getLocale, useLanguage } from "./locale";
 
 const date = (value: string | null) =>
   value
-    ? new Intl.DateTimeFormat("es-EC", {
+    ? new Intl.DateTimeFormat(getLocale(), {
         dateStyle: "medium",
         timeStyle: "short",
       }).format(new Date(value))
     : "Sin comprobaciones";
 const time = (value: string) =>
-  new Intl.DateTimeFormat("es-EC", {
+  new Intl.DateTimeFormat(getLocale(), {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
@@ -24,7 +25,7 @@ const health = (value: string) =>
 const percent = (value: number | null) =>
   value === null
     ? "—"
-    : `${value.toLocaleString("es-EC", { maximumFractionDigits: 2 })} %`;
+    : `${value.toLocaleString(getLocale(), { maximumFractionDigits: 2 })} %`;
 function initial(key: string, fallback: string) {
   return new URLSearchParams(location.search).get(key) || fallback;
 }
@@ -79,7 +80,7 @@ function Latency({ service }: { service: Service }) {
         </svg>
         <div className="chart-axis">
           <span>{time(samples[0].at)}</span>
-          <span>Máximo {max.toLocaleString("es-EC")} ms</span>
+          <span>Máximo {max.toLocaleString(getLocale())} ms</span>
           <span>{time(samples.at(-1)!.at)}</span>
         </div>
       </div>
@@ -163,6 +164,7 @@ function IncidentList({
   );
 }
 export function App() {
+  useLanguage();
   const [mode, setMode] = useState(
     initial("mode", "live") === "demo" ? "demo" : "live",
   );
@@ -465,7 +467,7 @@ export function App() {
                             >
                               {s.averageMs === null
                                 ? "—"
-                                : `${s.averageMs.toLocaleString("es-EC")} ms`}
+                                : `${s.averageMs.toLocaleString(getLocale())} ms`}
                             </td>
                             <td data-label="Última lectura">
                               {date(s.checkedAt)}
