@@ -1,0 +1,37 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "Viths Nomad inherited",
+  "axes": "dark/grotesk/yellow",
+  "hero": "none, operational application",
+  "nav": "top bar and two view tabs",
+  "footer": "owner credit and portfolio link",
+  "imagery": "actual measured HTTP response chart and isolated interactive simulator",
+  "photos": [],
+  "entry": "2026-11-29 Nomad Pulse first release",
+  "fingerprint": "response-table-incident-lifecycle",
+  "sections": [
+   "services",
+   "response history",
+   "incidents",
+   "measurement notes"
+  ],
+  "signature": "Measured response history connected to an isolated incident lifecycle",
+  "waived": [],
+  "prompt": "Build Nomad Pulse to demonstrate full-stack skills in the Viths Nomad portfolio",
+  "verification": {
+   "floorFailures": 0,
+   "openReflex": 0,
+   "renderUrl": "https://nomad-pulse.up.railway.app/?mode=demo",
+   "warnsDismissed": [
+    "Old side-stripe declarations are overridden by border-left:0 in the final application rules"
+   ],
+   "finishReview": "subagent: 2 findings, 2 resolved",
+   "browser": "live project selection, simulation lifecycle and 320/375/768 responsive checks",
+   "integration": "isolated PostgreSQL and local SMTP sink; no external messages"
+  },
+  "date": "2026-11-29",
+  "mode": "build"
+ }
+]
