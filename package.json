@@ -1,0 +1,35 @@
+{
+  "name": "nomad-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "tsx watch server/index.ts",
+    "dev:client": "vite --host 127.0.0.1",
+    "build": "prisma generate && tsc --noEmit -p tsconfig.client.json && vite build && tsc -p tsconfig.server.json",
+    "start": "node dist/server/index.js",
+    "db:deploy": "prisma migrate deploy",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.server.json"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "dotenv": "16.6.1",
+    "express": "5.3.0",
+    "nodemailer": "10.6.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.5",
+    "@types/node": "22.19.0",
+    "@types/nodemailer": "7.0.4",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "prisma": "6.19.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "6.4.1"
+  }
+}

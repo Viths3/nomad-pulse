@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Service {
+  id             String     @id
+  name           String
+  url            String
+  lastStatus     String     @default("unknown")
+  failureStreak  Int        @default(0)
+  successStreak  Int        @default(0)
+  checkedAt      DateTime?
+  checks         Check[]
+  incidents      Incident[]
+}
+model Check {
+  id         String   @id @default(cuid())
+  serviceId  String
+  service    Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  status     String
+  statusCode Int?
+  latencyMs  Int
+  error      String?
+  createdAt  DateTime @default(now())
+  @@index([serviceId, createdAt])
+  @@index([createdAt])
+}
+model Incident {
+  id          String    @id @default(cuid())
+  serviceId   String
+  service     Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  title       String
+  openedAt    DateTime  @default(now())
+  resolvedAt  DateTime?
+  alerts      Alert[]
+  @@index([serviceId, resolvedAt])
+}
+model Alert {
+  id          String   @id @default(cuid())
+  incidentId  String
+  incident    Incident @relation(fields: [incidentId], references: [id])
+  kind        String
+  state       String   @default("pending")
+  attempts    Int      @default(0)
+  lastError   String?
+  createdAt   DateTime @default(now())
+  sentAt      DateTime?
+  @@unique([incidentId, kind])
+}

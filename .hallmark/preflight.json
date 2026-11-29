@@ -1,0 +1,11 @@
+{
+  "scope": "app",
+  "brand": "Viths Nomad",
+  "source": "../viths-nomad/public/tokens.css",
+  "material": "Actual HTTP observations of the owner's three public websites; actual project names and URLs; isolated interactive simulation",
+  "absent": "Historical uptime before monitoring starts, testimonials, visitor statistics, customer data",
+  "signature": "Response timeline connected to an incident lifecycle",
+  "states": ["loading", "empty", "error", "stale", "full"],
+  "palette": "Inherited charcoal and yellow; Outfit regular and bold",
+  "publication": "GitHub and Railway repository workflow, consistent with the existing portfolio projects"
+}

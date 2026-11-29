@@ -1,0 +1,44 @@
+name: nomad-pulse
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pulse_local}
+      POSTGRES_DB: pulse
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - pulse-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pulse -d pulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://pulse:${POSTGRES_PASSWORD:-pulse_local}@db:5432/pulse?schema=public
+      PORT: 8910
+      MONITOR_ENABLED: ${MONITOR_ENABLED:-true}
+      CHECK_INTERVAL_SECONDS: ${CHECK_INTERVAL_SECONDS:-300}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      ALERT_TO: ${ALERT_TO:-}
+    ports:
+      - "127.0.0.1:8910:8910"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "node node_modules/prisma/build/index.js migrate deploy && node dist/server/index.js"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8910/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  pulse-data:
